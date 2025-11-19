@@ -51,7 +51,20 @@
 
 <body>
     <!-- Content -->
-    {{-- @include('sweetalert::alert') --}}
+    @if (session('success'))
+        <div id="laundryAlertSuccess" class="laundry-alert laundry-success">
+            <i>✨</i>
+            <span><strong>Success!</strong> {{ session('success') }}</span>
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div id="laundryAlertError" class="laundry-alert laundry-error">
+            <i>💦</i>
+            <span><strong>Error!</strong> {{ session('error') }}</span>
+        </div>
+    @endif
+
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -201,6 +214,17 @@
 
     <!-- Place this tag before closing body tag for github widget button. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('.laundry-alert').forEach((alert) => {
+                alert.classList.add('hideLaundry');
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 3000);
+    </script>
+
+
 </body>
 
 </html>

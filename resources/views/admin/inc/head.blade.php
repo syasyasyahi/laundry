@@ -27,7 +27,7 @@
 
     <!-- Vendors CSS -->
 
-    <link rel="stylesheet" href="{{ 'template/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css' }}" />
+    <link rel="stylesheet" href="{{ asset('template/assets/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
 
     <!-- endbuild -->
 
